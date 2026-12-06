@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student learning profile, academic context, preferences, and subscription tier.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "university": { "type": "string", "maxLength": 180 },
+        "college": { "type": "string", "maxLength": 180 },
+        "degree": { "type": "string", "maxLength": 120 },
+        "branch": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "string", "maxLength": 60 },
+        "targetLanguage": { "type": "string", "maxLength": 40 },
+        "explanationLang": { "type": "string", "enum": ["english", "hinglish"] },
+        "dailyHours": { "type": "number" },
+        "tier": { "type": "string", "enum": ["free", "premium"] },
+        "streak": { "type": "integer" },
+        "onboardingComplete": { "type": "boolean" },
+        "activeSyllabusId": { "type": "string", "maxLength": 128 },
+        "activePlanId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "targetLanguage", "explanationLang", "dailyHours", "tier", "streak", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing the authenticated user's email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified platform administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Syllabus": {
+      "title": "Syllabus",
+      "description": "Analyzed and editable programming syllabus uploaded by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseName": { "type": "string", "maxLength": 180 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subjectCode": { "type": "string", "maxLength": 60 },
+        "programmingLanguages": { "type": "array" },
+        "estimatedTotalHours": { "type": "number" },
+        "units": { "type": "array" },
+        "examStructure": { "type": "object" },
+        "processedDocuments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "programmingLanguages", "estimatedTotalHours", "units", "createdAt", "updatedAt"]
+    },
+    "PyqReport": {
+      "title": "PyqReport",
+      "description": "Previous-year question paper frequency and pattern analysis report.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 180 },
+        "language": { "type": "string", "maxLength": 40 },
+        "papersAnalyzed": { "type": "array" },
+        "repeatedQuestions": { "type": "array" },
+        "topicFrequencies": { "type": "array" },
+        "questionFormats": { "type": "array" },
+        "unitDistribution": { "type": "array" },
+        "codingProblemsCount": { "type": "integer" },
+        "outputQuestionsCount": { "type": "integer" },
+        "debuggingQuestionsCount": { "type": "integer" },
+        "practicalPatterns": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "language", "papersAnalyzed", "topicFrequencies", "createdAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "Personalized 10/30/60-day or custom study timetable.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "syllabusId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 180 },
+        "language": { "type": "string", "maxLength": 40 },
+        "durationDays": { "type": "integer" },
+        "dailyHours": { "type": "number" },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "preference": { "type": "string", "enum": ["balanced", "theory", "practice"] },
+        "planSummary": { "type": "string", "maxLength": 2000 },
+        "days": { "type": "array" },
+        "completedDayNumbers": { "type": "array" },
+        "completedChecklistKeys": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syllabusId", "subjectName", "language", "durationDays", "dailyHours", "level", "preference", "days", "completedDayNumbers", "createdAt", "updatedAt"]
+    },
+    "TopicLesson": {
+      "title": "TopicLesson",
+      "description": "Cached 9-step AI lesson for a topic, language, depth level, and explanation language.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicTitle": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "maxLength": 40 },
+        "level": { "type": "string", "enum": ["beginner", "university", "advanced"] },
+        "explanationLang": { "type": "string", "enum": ["english", "hinglish"] },
+        "content": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicTitle", "language", "level", "explanationLang", "content", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Topic quiz score, accuracy, and weak subtopics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicTitle": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "questionsCount": { "type": "integer" },
+        "weakSubtopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicTitle", "language", "score", "maxScore", "accuracyPercent", "questionsCount", "createdAt"]
+    },
+    "PracticeSubmission": {
+      "title": "PracticeSubmission",
+      "description": "Recorded programming practice or coding lab submission.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityType": { "type": "string", "maxLength": 60 },
+        "language": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 200 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "isCorrect": { "type": "boolean" },
+        "scoreOutOf10": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "activityType", "language", "title", "difficulty", "isCorrect", "scoreOutOf10", "createdAt"]
+    },
+    "BankQuestion": {
+      "title": "BankQuestion",
+      "description": "Source-attributed and bookmarkable question bank entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "university": { "type": "string", "maxLength": 180 },
+        "course": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "unit": { "type": "string", "maxLength": 180 },
+        "topic": { "type": "string", "maxLength": 180 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "marks": { "type": "integer" },
+        "category": { "type": "string", "maxLength": 60 },
+        "sourceType": { "type": "string", "enum": ["Uploaded previous-year paper", "Uploaded study material", "AI-generated practice question", "AI-estimated important question"] },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "codeSnippet": { "type": "string", "maxLength": 4000 },
+        "answer": { "type": "string", "maxLength": 6000 },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "marks", "category", "sourceType", "prompt", "bookmarked", "createdAt"]
+    },
+    "MockExam": {
+      "title": "MockExam",
+      "description": "Generated question paper or timed mock examination with evaluation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subjectName": { "type": "string", "maxLength": 180 },
+        "language": { "type": "string", "maxLength": 40 },
+        "totalMarks": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "patternLabel": { "type": "string", "maxLength": 120 },
+        "sections": { "type": "array" },
+        "answerKey": { "type": "array" },
+        "status": { "type": "string", "enum": ["ready", "submitted"] },
+        "scoreObtained": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "strongTopics": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "timeTakenSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subjectName", "language", "totalMarks", "durationMinutes", "sections", "answerKey", "status", "createdAt", "updatedAt"]
+    },
+    "VivaSession": {
+      "title": "VivaSession",
+      "description": "Conversational AI programming viva session and evaluation history.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "level": { "type": "string", "enum": ["beginner", "university", "practical", "advanced"] },
+        "language": { "type": "string", "maxLength": 40 },
+        "subjectName": { "type": "string", "maxLength": 180 },
+        "avgScore": { "type": "number" },
+        "turnsCount": { "type": "integer" },
+        "turns": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "level", "language", "subjectName", "avgScore", "turnsCount", "turns", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced-repetition revision flashcard tied to weak or studied topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "maxLength": 180 },
+        "language": { "type": "string", "maxLength": 40 },
+        "front": { "type": "string", "maxLength": 1000 },
+        "back": { "type": "string", "maxLength": 3000 },
+        "syntaxNote": { "type": "string", "maxLength": 1500 },
+        "mistakesCount": { "type": "integer" },
+        "intervalDays": { "type": "integer" },
+        "nextReviewAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topic", "language", "front", "back", "mistakesCount", "intervalDays", "nextReviewAt", "createdAt", "updatedAt"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Daily/monthly freemium quota usage record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodKey": { "type": "string", "maxLength": 40 },
+        "syllabusUploads": { "type": "integer" },
+        "aiExplanations": { "type": "integer" },
+        "quizzesGenerated": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "periodKey", "syllabusUploads", "aiExplanations", "quizzesGenerated", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Admin-managed global languages, universities, tier limits, and announcements.",
+      "type": "object",
+      "properties": {
+        "languages": { "type": "array" },
+        "universities": { "type": "array" },
+        "freeLimits": { "type": "object" },
+        "premiumLimits": { "type": "object" },
+        "announcements": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["languages", "universities", "freeLimits", "premiumLimits", "announcements", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profiles scoped to owner UID or readable by admin."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection holding email address."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role registry."
+    },
+    "/users/{userId}/syllabi/{syllabusId}": {
+      "schema": { "$ref": "#/entities/Syllabus" },
+      "description": "Student uploaded and analyzed syllabi."
+    },
+    "/users/{userId}/pyqReports/{reportId}": {
+      "schema": { "$ref": "#/entities/PyqReport" },
+      "description": "Previous-year question paper analysis reports."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Personalized study plans and daily progress."
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/TopicLesson" },
+      "description": "Cached 9-step AI lessons."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Completed topic quiz attempts."
+    },
+    "/users/{userId}/practiceSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PracticeSubmission" },
+      "description": "Coding practice submissions."
+    },
+    "/users/{userId}/questionBank/{questionId}": {
+      "schema": { "$ref": "#/entities/BankQuestion" },
+      "description": "Source-labeled and bookmarked question bank items."
+    },
+    "/users/{userId}/mockExams/{examId}": {
+      "schema": { "$ref": "#/entities/MockExam" },
+      "description": "Generated papers and evaluated mock exams."
+    },
+    "/users/{userId}/vivaSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VivaSession" },
+      "description": "AI viva simulator records."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Smart revision spaced-repetition flashcards."
+    },
+    "/users/{userId}/usage/{periodKey}": {
+      "schema": { "$ref": "#/entities/UsageRecord" },
+      "description": "Freemium usage tracking per period."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global platform configuration managed by admins."
+    }
+  }
+}

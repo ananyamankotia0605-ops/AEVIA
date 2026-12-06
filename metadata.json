@@ -1,0 +1,6 @@
+{
+  "name": "AEVIA",
+  "description": "AI-powered programming learning and university examination preparation platform. Learn Smarter. Code Better. Prepare Confidently.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
